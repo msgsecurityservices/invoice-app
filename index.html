@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSG – Security & Housekeeping Services</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HOMEPAGE ===== -->
+  <div id="home-page" class="page active">
+    <div class="home-bg-pattern"></div>
+
+    <nav class="nav">
+      <div class="nav-logo">
+        <div><img src="assets/logo-no-bg.png" class="logo-icon" alt="MSG Security"></div>
+        <div class="logo-text">MSG<span>Security</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nl active">Home</a>
+        <a href="security-services.html" class="nl">Security</a>
+        <a href="housekeeping-services.html" class="nl">Housekeeping</a>
+        <a href="about-us.html" class="nl">About Us</a>
+      </div>
+      <a href="index.html#contact-section" class="nav-cta">Get In Touch →</a>
+      <!-- <button class="nav-btn" onclick="openLogin()">Admin Login</button> -->
+      <!-- <button class="btn-primary" onclick="openLogin()">Access Billing Portal →</button> -->
+    </nav>
+
+    <section class="home-hero">
+      <div class="hero-badge">⭐ Professional Services Since 2019</div>
+      <h1 class="hero-title">
+        Trusted <span class="accent">Security</span> &<br>Housekeeping Services
+      </h1>
+      <p class="hero-subtitle">
+        We provide professional security personnel and housekeeping staff to commercial, residential, and industrial
+        clients across the region.
+      </p>
+      <div class="hero-cta">
+        <!-- <button class="btn-primary" onclick="openLogin()">Access Billing Portal →</button> -->
+        <button class="btn-outline" onclick="scrollToServices()">Our Services</button>
+      </div>
+    </section>
+
+    <!-- Services Cards -->
+    <div class="home-services" id="services-section">
+      <div class="service-card" onclick="window.open('security-services.html','_blank')" style="cursor:pointer">
+        <div class="service-icon">🔒</div>
+        <div class="service-title">Security Services</div>
+        <div class="service-desc">Trained security guards for premises protection, access control, patrolling, and
+          emergency response for commercial and residential properties.</div>
+        <div style="margin-top:16px;font-size:12px;color:var(--gold2);font-weight:500">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="window.open('housekeeping-services.html','_blank')" style="cursor:pointer">
+        <div class="service-icon">🧹</div>
+        <div class="service-title">Housekeeping Services</div>
+        <div class="service-desc">Professional housekeeping and facility management staff for offices, hotels,
+          hospitals, and residential complexes with thorough cleaning protocols.</div>
+        <div style="margin-top:16px;font-size:12px;color:var(--gold2);font-weight:500">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="window.open('about-us.html','_blank')" style="cursor:pointer">
+        <div class="service-icon">📋</div>
+        <div class="service-title">About Us</div>
+        <div class="service-desc">Comprehensive facility management solutions combining security and housekeeping
+          services under a single, reliable contract for seamless operations.</div>
+        <div style="margin-top:16px;font-size:12px;color:var(--gold2);font-weight:500">Learn More →</div>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="home-gallery-section" id="gallery-section">
+      <div style="text-align:center;padding:0 0 40px">
+        <div class="hero-badge" style="margin:0 auto 16px">📸 Our Work</div>
+        <h2
+          style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);font-weight:900;color:white;margin-bottom:12px">
+          Gallery</h2>
+        <p style="font-size:15px;color:rgba(255,255,255,0.5);max-width:480px;margin:0 auto">A glimpse of our teams in
+          action across client sites</p>
+      </div>
+      <div class="gallery-grid" id="homepage-gallery"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="home-contact-section" id="contact-section">
+      <div class="contact-inner">
+        <div class="contact-info-col">
+          <div class="hero-badge" style="margin-bottom:20px">📞 Get In Touch</div>
+          <h2
+            style="font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);font-weight:900;color:white;margin-bottom:16px;line-height:1.15">
+            Ready to Secure<br>Your Premises?</h2>
+          <p style="font-size:15px;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:32px">Whether you need a
+            security team or housekeeping staff, we tailor our services to your exact needs. Reach out and we'll get
+            back to you within 24 hours.</p>
+          <div id="contact-phone-display" style="display:none">
+            <a id="contact-call-link" href="tel:"
+              style="display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:16px 28px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;margin-bottom:16px">
+              <span style="font-size:22px">📞</span> <span id="contact-phone-text">Call Us</span>
+            </a>
+            <div style="margin-top:12px">
+              <a id="contact-wa-link" href="" target="_blank"
+                style="display:inline-flex;align-items:center;gap:10px;background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.4);color:#25d366;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px">
+                <span style="font-size:18px">💬</span> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-col">
+          <div class="contact-form-card">
+            <h3
+              style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:6px">
+              Send an Enquiry</h3>
+            <p style="font-size:13px;color:var(--text2);margin-bottom:24px">Fill in your details and we will contact you
+              shortly.</p>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <input class="cf-input" type="text" id="cf-name" placeholder="Your Full Name *">
+              <input class="cf-input" type="email" id="cf-email" placeholder="Email Address *">
+              <input class="cf-input" type="tel" id="cf-phone" placeholder="Phone Number *">
+              <select class="cf-input" id="cf-service">
+                <option value="">Service Required</option>
+                <option>Security Guard Services</option>
+                <option>Security Supervisor</option>
+                <option>Housekeeping Staff</option>
+                <option>Housekeeping Supervisor</option>
+                <option>Integrated Facility Management</option>
+                <option>Other</option>
+              </select>
+              <input class="cf-input" type="text" id="cf-budget" placeholder="Estimated Budget / Month (₹)">
+              <textarea class="cf-input" id="cf-message" rows="3"
+                placeholder="Any additional details or requirements..."></textarea>
+              <button class="btn-primary" style="width:100%;padding:14px" onclick="submitContactForm()">Send Enquiry
+                →</button>
+              <div id="cf-result" style="font-size:13px;text-align:center;display:none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fi">
+        <div class="nav-logo">
+          <div class="logo-icon"><img src="assets/logo-no-bg.png" class="logo-icon" style="width:32px;height:32px;font-size:16px;border-radius:7px" alt="MSG Security"></div>
+          <div class="logo-text" style="font-size:16px">MSG<span>Security</span></div>
+        </div>
+        <div class="fc">© 2026 MSG Security Services. All rights reserved.</div>
+        <div class="flinks"><a href="index.html">Home</a><a href="housekeeping-services.html">Housekeeping</a><a
+            href="about-us.html">About Us</a></div>
+      </div>
+    </footer>
+    <script>function toggleFaq(btn) { var a = btn.nextElementSibling, o = btn.classList.contains('open'); document.querySelectorAll('.faq-q.open').forEach(function (b) { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); }); if (!o) { btn.classList.add('open'); a.classList.add('open'); } }</script>
+  </div>
+
+  <!-- ===== CONTACT MODAL ===== -->
+  <div class="contact-modal-overlay" id="contact-modal">
+    <div class="contact-modal">
+      <div class="contact-modal-header">
+        <h3>📞 Contact MSG Security Services</h3>
+        <button class="btn-close" onclick="closeContactModal()">✕</button>
+      </div>
+      <div class="contact-modal-body">
+        <div id="cm-phone-row" style="display:none;flex-direction:column;gap:10px">
+          <a id="cm-call-btn" href="tel:"
+            style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px">
+            📞 Call Us Now
+          </a>
+          <a id="cm-wa-btn" href="" target="_blank"
+            style="display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.35);color:#25d366;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px">
+            💬 WhatsApp Us
+          </a>
+          <div style="text-align:center;font-size:12px;color:var(--text2);margin:4px 0">— or fill the form below —</div>
+        </div>
+        <input class="cf-input" type="text" id="cm-name" placeholder="Your Full Name *">
+        <input class="cf-input" type="email" id="cm-email" placeholder="Email Address *">
+        <input class="cf-input" type="tel" id="cm-phone-input" placeholder="Phone Number *">
+        <select class="cf-input" id="cm-service">
+          <option value="">Service Required</option>
+          <option>Security Guard Services</option>
+          <option>Security Supervisor</option>
+          <option>Housekeeping Staff</option>
+          <option>Housekeeping Supervisor</option>
+          <option>Integrated Facility Management</option>
+          <option>Other</option>
+        </select>
+        <input class="cf-input" type="text" id="cm-budget" placeholder="Estimated Budget / Month (₹)">
+        <textarea class="cf-input" id="cm-message" rows="3" placeholder="Any additional details..."></textarea>
+        <button class="btn-primary" style="width:100%;padding:13px" onclick="submitContactForm('modal')">Send Enquiry
+          →</button>
+        <div id="cm-result" style="font-size:13px;text-align:center;display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="Gallery image">
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="login-modal">
+      <div class="modal-logo">
+        <div><img src="assets/logo-no-bg.png" class="logo-icon" alt="MSG Security"></div>
+        <h2>Billing Portal</h2>
+        <p>Authorized personnel only</p>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input class="form-input" type="text" id="login-user" placeholder="Enter username"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="Enter password"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Sign In →</button>
+      <div class="login-error" id="login-error">❌ Invalid username or password</div>
+
+    </div>
+  </div>
+
+  <!-- ===== APP ===== -->
+  <div id="app-page" class="page">
+
+    <!-- Sidebar -->
+    <div class="app-sidebar">
+      <div class="sidebar-logo">
+        <div><img src="assets/logo-no-bg.png" class="logo-icon" alt="MSG Security"></div>
+        <span>MSG<em>Security</em></span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <div class="nav-item active" onclick="showPanel('dashboard', this)">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+
+        <div class="nav-section-label">Invoicing</div>
+        <div class="nav-item" onclick="showPanel('generate', this)">
+          <span class="nav-icon">✨</span> Generate Invoice
+        </div>
+        <div class="nav-item" onclick="showPanel('invoices', this)">
+          <span class="nav-icon">📄</span> All Invoices
+        </div>
+
+        <div class="nav-section-label">Clients</div>
+        <div class="nav-item" onclick="showPanel('clients', this)">
+          <span class="nav-icon">🏢</span> Manage Clients
+        </div>
+        <div class="nav-item" onclick="showPanel('addclient', this)">
+          <span class="nav-icon">➕</span> Add New Client
+        </div>
+
+        <div class="nav-section-label">Account</div>
+        <div class="nav-item" onclick="showPanel('settings', this)">
+          <span class="nav-icon">🔐</span> Change Password
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="sync-status" style="padding:6px 14px 8px;"><span style="color:var(--text2);font-size:12px">🔗 Not
+            connected</span></div>
+        <div class="nav-item" style="margin-bottom:4px" onclick="showPanel('settings', this)">
+          <span class="nav-icon">⚙️</span> Settings
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">Full Access</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="logout()">🚪 Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="app-main">
+      <div class="app-header">
+        <div class="page-title-header" id="panel-title">Dashboard <span>Overview</span></div>
+        <div class="header-actions" id="header-actions"></div>
+      </div>
+
+      <div class="app-content">
+
+        <!-- ===== DASHBOARD ===== -->
+        <div class="panel active" id="panel-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card gold">
+              <div class="stat-label">Total Invoices</div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-sub">All time</div>
+              <div class="stat-icon">📄</div>
+            </div>
+            <div class="stat-card navy">
+              <div class="stat-label">Active Clients</div>
+              <div class="stat-value" id="stat-clients">0</div>
+              <div class="stat-sub">Registered</div>
+              <div class="stat-icon">🏢</div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-label">GST Invoices</div>
+              <div class="stat-value" id="stat-gst">0</div>
+              <div class="stat-sub">With GST</div>
+              <div class="stat-icon">📑</div>
+            </div>
+            <div class="stat-card blue">
+              <div class="stat-label">This Month</div>
+              <div class="stat-value" id="stat-month">0</div>
+              <div class="stat-sub">Invoices generated</div>
+              <div class="stat-icon">📅</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">Recent Invoices</div>
+                <button class="btn-sm btn-outline-sm"
+                  onclick="showPanel('invoices', document.querySelector('.nav-item:nth-child(3)'))">View All</button>
+              </div>
+              <div class="dash-card-body" id="dash-recent"></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">Client Overview</div>
+                <button class="btn-sm btn-outline-sm"
+                  onclick="showPanel('clients', document.querySelector('.nav-item:nth-child(4)'))">View All</button>
+              </div>
+              <div class="dash-card-body" id="dash-clients"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== GENERATE INVOICE ===== -->
+        <div class="panel" id="panel-generate">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div>
+                <h2>Generate New Invoice</h2>
+                <p>Follow the steps to quickly create a professional invoice</p>
+              </div>
+            </div>
+            <div class="form-card-body">
+
+              <div class="wizard-progress">
+                <div class="wizard-step-btn current" id="ws1">1 · Select Client</div>
+                <div class="wizard-step-btn" id="ws2">2 · Bill Details</div>
+                <div class="wizard-step-btn" id="ws3">3 · Preview & Save</div>
+              </div>
+
+              <!-- Step 1: Client -->
+              <div class="wizard-step active" id="wstep1">
+                <div class="section-heading">Select Client</div>
+                <div class="form-row cols-2">
+                  <div class="field-group">
+                    <label class="field-label">Choose Client *</label>
+                    <select class="field-input" id="inv-client" onchange="loadClientDefaults()">
+                      <option value="">-- Select a client --</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Invoice Date *</label>
+                    <input class="field-input" type="date" id="inv-date">
+                  </div>
+                </div>
+                <div id="client-preview-box" style="display:none" class="info-box">
+                  Loading client details...
+                </div>
+                <div style="margin-top:24px;display:flex;justify-content:flex-end">
+                  <button class="btn-save" onclick="wizardNext(1)">Next: Bill Details →</button>
+                </div>
+              </div>
+
+              <!-- Step 2: Bill Details -->
+              <div class="wizard-step" id="wstep2">
+                <div class="section-heading">Bill Details</div>
+
+                <div class="form-row cols-3">
+                  <div class="field-group">
+                    <label class="field-label">Billing Month</label>
+                    <input class="field-input" type="text" id="inv-period" placeholder="e.g. March 2025">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Number of Days</label>
+                    <input class="field-input" type="number" id="inv-days" value="31" min="1" max="31"
+                      oninput="recalcInvoice()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Invoice Number</label>
+                    <input class="field-input mono" type="text" id="inv-number" readonly>
+                  </div>
+                </div>
+
+                <div class="section-heading" style="margin-top:8px">Service Items</div>
+                <div style="overflow-x:auto">
+                  <table class="service-items-table" id="service-items-table">
+                    <thead>
+                      <tr>
+                        <th>Service</th>
+                        <th>No. of Staff</th>
+                        <th>Days</th>
+                        <th>Rate/Month</th>
+                        <th>Amount</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="service-items-body"></tbody>
+                  </table>
+                </div>
+                <button class="btn-outline-sm" style="margin-top:12px" onclick="addServiceRow()">+ Add Service</button>
+
+                <div id="gst-section" style="margin-top:24px">
+                  <div class="form-row cols-2">
+                    <div class="field-group">
+                      <label class="field-label">GST Rate (%)</label>
+                      <input class="field-input" type="number" id="inv-gst-rate" value="18" oninput="recalcInvoice()">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">Client GSTIN</label>
+                      <input class="field-input mono" type="text" id="inv-gstin" readonly>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="inv-summary" style="margin-top:20px"></div>
+
+                <div style="margin-top:24px;display:flex;justify-content:space-between">
+                  <button class="btn-cancel" onclick="wizardBack(2)">← Back</button>
+                  <button class="btn-save" onclick="wizardNext(2)">Next: Preview →</button>
+                </div>
+              </div>
+
+              <!-- Step 3: Preview -->
+              <div class="wizard-step" id="wstep3">
+                <div class="section-heading">Invoice Preview</div>
+                <div id="invoice-preview-container"></div>
+                <div style="margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                  <button class="btn-cancel" onclick="wizardBack(3)">← Back</button>
+                  <div style="display:flex;gap:12px">
+                    <button class="btn-outline-sm" onclick="printCurrentInvoice()">🖨️ Print</button>
+                    <button class="btn-save" onclick="saveInvoice()">💾 Save Invoice</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ALL INVOICES ===== -->
+        <div class="panel" id="panel-invoices">
+          <div class="invoice-filters">
+            <input class="filter-input wide" type="text" placeholder="🔍 Search by client, invoice #..."
+              id="search-invoice" oninput="renderInvoices()">
+            <select class="filter-input" id="filter-client" onchange="renderInvoices()">
+              <option value="">All Clients</option>
+            </select>
+            <select class="filter-input" id="filter-gst" onchange="renderInvoices()">
+              <option value="">All Types</option>
+              <option value="gst">With GST</option>
+              <option value="nogst">Without GST</option>
+            </select>
+            <select class="filter-input" id="filter-year" onchange="renderInvoices()">
+              <option value="">All Years</option>
+            </select>
+          </div>
+          <div id="invoices-table-container"></div>
+        </div>
+
+        <!-- ===== CLIENTS ===== -->
+        <div class="panel" id="panel-clients">
+          <div class="clients-grid" id="clients-grid"></div>
+        </div>
+
+        <!-- ===== SETTINGS ===== -->
+        <div class="panel" id="panel-settings">
+          <div class="form-card" style="max-width:680px">
+            <div class="form-card-header">
+              <div>
+                <h2>⚙️ Settings</h2>
+                <p>Connect Google Sheets and manage your account</p>
+              </div>
+            </div>
+            <div class="form-card-body">
+
+              <div class="section-heading">Contact &amp; Business Settings</div>
+              <div class="info-box" style="margin-bottom:20px">
+                These details appear on your public homepage. Your phone number will show as a clickable call/WhatsApp
+                button for visitors.
+              </div>
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">Public Phone Number</label>
+                  <input class="field-input" type="tel" id="settings-phone" placeholder="+91 98765 43210">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">WhatsApp Number (with country code, no +)</label>
+                  <input class="field-input" type="tel" id="settings-wa" placeholder="919876543210">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">Contact Email (receives enquiry notifications)</label>
+                  <input class="field-input" type="email" id="settings-email" placeholder="you@email.com">
+                </div>
+                <div class="field-group" style="align-self:flex-end">
+                  <button class="btn-save" style="width:100%" onclick="saveContactSettings()">Save Contact Info</button>
+                </div>
+              </div>
+
+              <hr class="divider">
+              <div class="section-heading">Gallery Images</div>
+              <div class="info-box" style="margin-bottom:16px">
+                Upload images for the homepage gallery. Use JPG/PNG under 500KB for best results.
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+                <label id="gallery-upload-label"
+                  style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:white;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500">
+                  📷 Upload Images
+                  <input type="file" accept="image/*" multiple style="display:none"
+                    onchange="uploadGalleryImages(this)">
+                </label>
+                <span style="font-size:12px;color:var(--text2)" id="gallery-count-label">0 images</span>
+              </div>
+              <div id="admin-gallery-grid"
+                style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:8px">
+              </div>
+
+              <hr class="divider">
+              <div class="section-heading">Google Sheets Integration</div>
+              <div class="info-box" style="margin-bottom:20px">
+                Connect your app to Google Sheets so invoices and clients sync to your Google account — accessible from
+                any device, never lost.
+                <br><br><strong>Setup steps are shown below — takes about 5 minutes.</strong>
+              </div>
+
+              <div class="field-group" style="margin-bottom:16px">
+                <label class="field-label">Apps Script Web App URL</label>
+                <div style="display:flex;gap:10px">
+                  <input class="field-input" type="text" id="settings-url"
+                    placeholder="https://script.google.com/macros/s/YOUR_ID/exec"
+                    style="flex:1;font-family:monospace;font-size:12px">
+                  <button class="btn-save" onclick="saveScriptUrl()">Save & Test</button>
+                </div>
+                <div id="url-test-result" style="margin-top:8px;font-size:13px"></div>
+              </div>
+
+              <button class="btn-outline-sm" style="margin-bottom:24px" onclick="manualSync()">
+                🔄 Force Sync Now
+              </button>
+
+              <hr class="divider">
+              <div class="section-heading">How to Set Up (5 minutes)</div>
+
+              <div style="counter-reset:steps">
+                <div style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start">
+                  <div
+                    style="background:var(--navy);color:var(--gold);font-weight:700;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">
+                    1</div>
+                  <div><strong>Open Google Sheets</strong><br>
+                    <span style="font-size:13px;color:var(--text2)">Go to <a href="https://sheets.new" target="_blank"
+                        style="color:var(--gold)">sheets.new</a> and create a new spreadsheet. Name it <em>MSG
+                        Data</em>.</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start">
+                  <div
+                    style="background:var(--navy);color:var(--gold);font-weight:700;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">
+                    2</div>
+                  <div><strong>Open Apps Script</strong><br>
+                    <span style="font-size:13px;color:var(--text2)">In the spreadsheet, click <em>Extensions &rarr; Apps
+                        Script</em>. Delete any existing code.</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start">
+                  <div
+                    style="background:var(--navy);color:var(--gold);font-weight:700;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">
+                    3</div>
+                  <div><strong>Paste the script</strong><br>
+                    <span style="font-size:13px;color:var(--text2)">Copy the entire script from the
+                      <strong>apps-script.gs</strong> file provided and paste it in. Click Save (💾).</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start">
+                  <div
+                    style="background:var(--navy);color:var(--gold);font-weight:700;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">
+                    4</div>
+                  <div><strong>Deploy as Web App</strong><br>
+                    <span style="font-size:13px;color:var(--text2)">Click <em>Deploy &rarr; New deployment</em>. Set
+                      type to <em>Web app</em>. Set <em>Execute as: Me</em> and <em>Who has access: Anyone</em>. Click
+                      Deploy and copy the URL.</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;margin-bottom:4px;align-items:flex-start">
+                  <div
+                    style="background:var(--navy);color:var(--gold);font-weight:700;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">
+                    5</div>
+                  <div><strong>Paste URL above and click Save &amp; Test</strong><br>
+                    <span style="font-size:13px;color:var(--text2)">Paste the Web App URL in the field above. Click
+                      <em>Save &amp; Test</em> — you should see a green success message.</span>
+                  </div>
+                </div>
+              </div>
+
+
+              <hr class="divider">
+              <div class="section-heading">Change Password</div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label class="field-label">Current Password</label>
+                  <input class="field-input" type="password" id="curr-password" placeholder="Enter current password">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">New Password</label>
+                  <input class="field-input" type="password" id="new-password" placeholder="Min 8 characters"
+                    oninput="checkPwdStrength()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Confirm New Password</label>
+                  <input class="field-input" type="password" id="confirm-password" placeholder="Repeat new password">
+                </div>
+              </div>
+              <div id="pwd-strength-bar" style="margin-bottom:16px;display:none">
+                <div style="display:flex;gap:4px;margin-bottom:4px">
+                  <div id="ps1" style="flex:1;height:4px;border-radius:2px;background:var(--cream2)"></div>
+                  <div id="ps2" style="flex:1;height:4px;border-radius:2px;background:var(--cream2)"></div>
+                  <div id="ps3" style="flex:1;height:4px;border-radius:2px;background:var(--cream2)"></div>
+                  <div id="ps4" style="flex:1;height:4px;border-radius:2px;background:var(--cream2)"></div>
+                </div>
+                <div id="pwd-strength-label" style="font-size:11px;color:var(--text2)"></div>
+              </div>
+              <button class="btn-save" onclick="changePassword()">🔒 Update Password</button>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ADD CLIENT ===== -->
+        <div class="panel" id="panel-addclient">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div>
+                <h2 id="client-form-title">Add New Client</h2>
+                <p>Enter client details — these will auto-fill when generating invoices</p>
+              </div>
+            </div>
+            <div class="form-card-body">
+              <input type="hidden" id="edit-client-id">
+              <div class="section-heading">Business Information</div>
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">Client / Company Name *</label>
+                  <input class="field-input" type="text" id="c-name" placeholder="e.g. Reliance Industries Ltd">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Contact Person</label>
+                  <input class="field-input" type="text" id="c-contact" placeholder="e.g. Rajesh Sharma">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label class="field-label">Address *</label>
+                  <input class="field-input" type="text" id="c-address" placeholder="Full address of the client">
+                </div>
+              </div>
+              <div class="form-row cols-3">
+                <div class="field-group">
+                  <label class="field-label">City</label>
+                  <input class="field-input" type="text" id="c-city" placeholder="Mumbai">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">State</label>
+                  <input class="field-input" type="text" id="c-state" placeholder="Maharashtra">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">PIN Code</label>
+                  <input class="field-input" type="text" id="c-pin" placeholder="400001">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">Phone</label>
+                  <input class="field-input" type="text" id="c-phone" placeholder="+91 98765 43210">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Email</label>
+                  <input class="field-input" type="email" id="c-email" placeholder="billing@client.com">
+                </div>
+              </div>
+
+              <hr class="divider">
+              <div class="section-heading">Billing Settings</div>
+
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">Bill Type</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="c-gst" value="gst" id="c-gst-yes" checked>
+                      📑 With GST
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="c-gst" value="nogst" id="c-gst-no">
+                      📃 Without GST
+                    </label>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Client GSTIN</label>
+                  <input class="field-input mono" type="text" id="c-gstin" placeholder="22AAAAA0000A1Z5" maxlength="15">
+                </div>
+              </div>
+
+              <div class="form-row cols-2">
+                <div class="field-group">
+                  <label class="field-label">GST Rate (%)</label>
+                  <select class="field-input" id="c-gst-rate">
+                    <option value="18">18% (Standard)</option>
+                    <option value="12">12%</option>
+                    <option value="5">5%</option>
+                    <option value="0">0%</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Payment Terms</label>
+                  <input class="field-input" type="text" id="c-terms" placeholder="e.g. Net 30 days">
+                </div>
+              </div>
+
+              <hr class="divider">
+              <div class="section-heading">Default Services</div>
+              <p style="font-size:13px;color:var(--text2);margin-bottom:16px">Add the services provided to this client
+                with default rates. These will auto-populate on invoice generation.</p>
+
+              <div style="overflow-x:auto">
+                <table class="service-items-table" id="client-services-table">
+                  <thead>
+                    <tr>
+                      <th>Service Type</th>
+                      <th>Description</th>
+                      <th>No. of Staff</th>
+                      <th>Rate/Month (₹)</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="client-services-body"></tbody>
+                </table>
+              </div>
+              <button class="btn-outline-sm" style="margin-top:12px" onclick="addClientServiceRow()">+ Add
+                Service</button>
+
+              <div style="margin-top:32px;display:flex;gap:12px;justify-content:flex-end">
+                <button class="btn-cancel" onclick="clearClientForm()">Clear Form</button>
+                <button class="btn-save" onclick="saveClient()">💾 Save Client</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EDIT INVOICE MODAL ===== -->
+  <div class="modal-form-overlay" id="edit-invoice-modal">
+    <div class="modal-form">
+      <div class="modal-form-header">
+        <h3>Edit Invoice</h3>
+        <button class="btn-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-form-body" id="edit-modal-body"></div>
+      <div class="modal-form-footer">
+        <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-save" onclick="saveEditedInvoice()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW INVOICE MODAL ===== -->
+  <div class="modal-form-overlay" id="view-invoice-modal">
+    <div class="modal-form" style="max-width:860px">
+      <div class="modal-form-header">
+        <h3>Invoice Details</h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn-sm btn-outline-sm"
+            style="background:transparent;border-color:rgba(255,255,255,0.3);color:white"
+            onclick="printViewedInvoice()">🖨️ Print</button>
+          <button class="btn-close" onclick="closeViewModal()">✕</button>
+        </div>
+      </div>
+      <div class="modal-form-body" id="view-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+
+</body>
+
+</html>
