@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Services – MSGSecurity</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy2: #1a2d42;
+      --gold: #c9a84c;
+      --gold2: #e8c96d;
+      --cream: #faf6ee;
+      --cream2: #f2ead8;
+      --text: #1a2d42;
+      --text2: #4a5e72;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .logo-text span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nl {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nl:hover,
+    .nl.active {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      padding: 9px 22px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero {
+      background: var(--navy);
+      padding: 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201, 168, 76, 0.03) 40px, rgba(201, 168, 76, 0.03) 41px);
+    }
+
+    .hi {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201, 168, 76, 0.12);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      padding: 5px 16px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold2);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn-ow {
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-ow:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: white;
+    }
+
+    .stats-bar {
+      background: white;
+      border-bottom: 1px solid var(--cream2);
+    }
+
+    .sbi {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .si {
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid var(--cream2);
+    }
+
+    .si:last-child {
+      border-right: none;
+    }
+
+    .sn {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .sl {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 6px;
+    }
+
+    .section {
+      padding: 80px 60px;
+    }
+
+    .si2 {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .slabel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .slabel span {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+    }
+
+    .slabel::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h2.st {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .ssub {
+      font-size: 16px;
+      color: var(--text2);
+      line-height: 1.8;
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    .sgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .sc {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 28px;
+      border: 1px solid var(--cream2);
+      box-shadow: 0 2px 8px rgba(13, 27, 42, 0.06);
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sc::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .sc:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(13, 27, 42, 0.1);
+      border-color: var(--gold);
+    }
+
+    .sc:hover::before {
+      transform: scaleX(1);
+    }
+
+    .sc-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .sc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .sc-desc {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    .sc-ul {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sc-ul li {
+      font-size: 13px;
+      color: var(--text2);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sc-ul li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .two-col.rev {
+      direction: rtl;
+    }
+
+    .two-col.rev>* {
+      direction: ltr;
+    }
+
+    .col-vis {
+      background: var(--navy);
+      border-radius: 20px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .col-vis::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(201, 168, 76, 0.05) 30px, rgba(201, 168, 76, 0.05) 31px);
+    }
+
+    .col-vis-e {
+      font-size: 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .col-txt h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .col-txt p {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .col-txt ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-txt ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    .bul {
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--navy);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--cream2);
+      overflow: hidden;
+      margin-bottom: 60px;
+    }
+
+    .ps {
+      padding: 32px 24px;
+      border-right: 1px solid var(--cream2);
+    }
+
+    .ps:last-child {
+      border-right: none;
+    }
+
+    .pn {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--cream2);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .pt {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .pd {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .sectors {
+      background: var(--navy);
+      padding: 80px 60px;
+    }
+
+    .si3 {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .sectgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .sectcard {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .sectcard:hover {
+      background: rgba(201, 168, 76, 0.1);
+      border-color: rgba(201, 168, 76, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .sect-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .sect-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .cta-band {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      padding: 60px;
+    }
+
+    .cta-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cta-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .cta-text p {
+      font-size: 15px;
+      color: rgba(13, 27, 42, 0.7);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy2);
+      transform: translateY(-2px);
+    }
+
+    .faq-sec {
+      padding: 80px 60px;
+      background: white;
+    }
+
+    .faq-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--cream2);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .chevron {
+      font-size: 12px;
+      color: var(--gold);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .faq-q.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.2s;
+    }
+
+    .faq-a.open {
+      max-height: 300px;
+      padding-bottom: 20px;
+    }
+
+    footer {
+      background: var(--navy);
+      padding: 40px 60px;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .fi {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .fc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .flinks {
+      display: flex;
+      gap: 20px;
+    }
+
+    .flinks a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .flinks a:hover {
+      color: var(--gold);
+    }
+
+    @media(max-width:768px) {
+      .nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .sbi {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .si:nth-child(2) {
+        border-right: none;
+      }
+
+      .sgrid {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col.rev {
+        direction: ltr;
+      }
+
+      .pgrid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ps:nth-child(2) {
+        border-right: none;
+      }
+
+      .ps:nth-child(4) {
+        border-right: none;
+      }
+
+      .sectors {
+        padding: 60px 20px;
+      }
+
+      .cta-band {
+        padding: 40px 20px;
+      }
+
+      .faq-sec {
+        padding: 60px 20px;
+      }
+
+      footer {
+        padding: 32px 20px;
+      }
+
+      .fi {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div><img src="assets/logo-no-bg.png" class="logo-icon" alt="MSG Security"></div>
+      <div class="logo-text">MSG<span>Security</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nl">Home</a>
+      <a href="security-services.html" class="nl active">Security</a>
+      <a href="housekeeping-services.html" class="nl">Housekeeping</a>
+      <a href="about-us.html" class="nl">About Us</a>
+    </div>
+    <a href="index.html#contact-section" class="nav-cta">Get In Touch →</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hi">
+      <div class="badge">🔒 Security Services</div>
+      <h1>Professional <span>Security</span><br>You Can Trust</h1>
+      <p>Trained, licensed, and uniformed security personnel deployed across commercial, residential, and industrial
+        properties. We protect what matters most to you.</p>
+      <div class="hero-btns">
+        <a href="index.html#contact-section" class="btn-gold">📞 Get a Free Quote</a>
+        <a href="#services" class="btn-ow">Explore Services ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="sbi">
+      <div class="si">
+        <div class="sn">500+</div>
+        <div class="sl">Guards Deployed</div>
+      </div>
+      <div class="si">
+        <div class="sn">10+</div>
+        <div class="sl">Years Experience</div>
+      </div>
+      <div class="si">
+        <div class="sn">150+</div>
+        <div class="sl">Client Sites</div>
+      </div>
+      <div class="si">
+        <div class="sn">24/7</div>
+        <div class="sl">Round-the-clock</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="si2">
+      <div class="slabel"><span>Our Services</span></div>
+      <h2 class="st">Complete Security Solutions</h2>
+      <p class="ssub">From single-guard deployments to fully managed security operations, we scale our services to match
+        your requirements and budget.</p>
+      <div class="sgrid">
+        <div class="sc">
+          <div class="sc-icon">🧑‍✈️</div>
+          <div class="sc-title">Security Guard Services</div>
+          <div class="sc-desc">Uniformed, trained security guards for round-the-clock premises protection and access
+            control.</div>
+          <ul class="sc-ul">
+            <li>8 &amp; 12-hour shift options</li>
+            <li>Armed &amp; unarmed guards</li>
+            <li>Day &amp; night patrolling</li>
+            <li>Visitor management</li>
+            <li>Emergency response trained</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-icon">👮</div>
+          <div class="sc-title">Security Supervisor</div>
+          <div class="sc-desc">Experienced supervisors who manage your security team, maintain discipline, and report
+            daily to management.</div>
+          <ul class="sc-ul">
+            <li>Team coordination &amp; management</li>
+            <li>Daily activity reports</li>
+            <li>Incident documentation</li>
+            <li>Shift handover management</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-icon">📹</div>
+          <div class="sc-title">CCTV &amp; Mobile Patrol</div>
+          <div class="sc-desc">Integrated CCTV monitoring with trained operators and scheduled mobile patrol services
+            across large sites.</div>
+          <ul class="sc-ul">
+            <li>24/7 CCTV monitoring</li>
+            <li>Scheduled patrol rounds</li>
+            <li>Incident recording</li>
+            <li>Alarm response coordination</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-icon">🏢</div>
+          <div class="sc-title">Corporate Security</div>
+          <div class="sc-desc">Tailored security for corporate offices, business parks, and commercial establishments.
+          </div>
+          <ul class="sc-ul">
+            <li>Access badge management</li>
+            <li>Lobby &amp; reception security</li>
+            <li>Parking management</li>
+            <li>VIP escort services</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-icon">🏗️</div>
+          <div class="sc-title">Industrial Site Security</div>
+          <div class="sc-desc">Specialized security for factories, warehouses, construction sites, and industrial zones.
+          </div>
+          <ul class="sc-ul">
+            <li>Material movement verification</li>
+            <li>Vehicle gate entry log</li>
+            <li>Fire watch duties</li>
+            <li>Perimeter monitoring</li>
+          </ul>
+        </div>
+        <div class="sc">
+          <div class="sc-icon">🏘️</div>
+          <div class="sc-title">Residential &amp; Society Security</div>
+          <div class="sc-desc">Professional guard services for gated communities, housing societies, and apartment
+            complexes.</div>
+          <ul class="sc-ul">
+            <li>Visitor &amp; delivery management</li>
+            <li>Night guard rounds</li>
+            <li>Intercom coordination</li>
+            <li>Festival &amp; event support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="col-vis">
+          <div class="col-vis-e">🎓</div>
+        </div>
+        <div class="col-txt">
+          <h3>Trained &amp; Verified Personnel</h3>
+          <p>Every security guard undergoes rigorous background verification, physical fitness testing, and structured
+            training before placement at any client site.</p>
+          <ul>
+            <li><span class="bul">✓</span>Police verification &amp; background check</li>
+            <li><span class="bul">✓</span>30-day induction training program</li>
+            <li><span class="bul">✓</span>First aid &amp; fire safety certified</li>
+            <li><span class="bul">✓</span>Soft skills &amp; communication training</li>
+            <li><span class="bul">✓</span>Uniform, ID card &amp; equipment provided</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col rev">
+        <div class="col-vis">
+          <div class="col-vis-e">📊</div>
+        </div>
+        <div class="col-txt">
+          <h3>Transparent Reporting &amp; Compliance</h3>
+          <p>Our supervisors maintain daily logs and you receive regular performance reports. Full labour law compliance
+            maintained.</p>
+          <ul>
+            <li><span class="bul">✓</span>Daily attendance &amp; duty registers</li>
+            <li><span class="bul">✓</span>Incident &amp; occurrence reports</li>
+            <li><span class="bul">✓</span>Monthly performance review</li>
+            <li><span class="bul">✓</span>PF, ESIC &amp; compliance maintained</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slabel"><span>How We Work</span></div>
+      <h2 class="st">Our Deployment Process</h2>
+      <div class="pgrid">
+        <div class="ps">
+          <div class="pn">01</div>
+          <div class="pt">Site Assessment</div>
+          <div class="pd">We visit your premises, assess risk levels, and understand your specific security
+            requirements.</div>
+        </div>
+        <div class="ps">
+          <div class="pn">02</div>
+          <div class="pt">Custom Proposal</div>
+          <div class="pd">A tailored security plan is prepared covering guard count, shift schedules, and monthly cost.
+          </div>
+        </div>
+        <div class="ps">
+          <div class="pn">03</div>
+          <div class="pt">Guard Selection</div>
+          <div class="pd">Guards are carefully selected based on experience, fitness, and suitability for your site.
+          </div>
+        </div>
+        <div class="ps">
+          <div class="pn">04</div>
+          <div class="pt">Deployment &amp; Review</div>
+          <div class="pd">Guards are deployed with full briefing. Monthly reviews are conducted with your team.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectors">
+    <div class="si3">
+      <div class="slabel"><span style="color:var(--gold2)">Industries Served</span></div>
+      <h2 class="st" style="color:white">We Secure Every Sector</h2>
+      <div class="sectgrid">
+        <div class="sectcard">
+          <div class="sect-icon">🏢</div>
+          <div class="sect-name">Corporate Offices</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">🏗️</div>
+          <div class="sect-name">Industrial Plants</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">🏘️</div>
+          <div class="sect-name">Residential Societies</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">🏨</div>
+          <div class="sect-name">Hotels &amp; Hospitality</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">🏥</div>
+          <div class="sect-name">Hospitals &amp; Clinics</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">🏫</div>
+          <div class="sect-name">Schools &amp; Colleges</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">🛒</div>
+          <div class="sect-name">Malls &amp; Retail</div>
+        </div>
+        <div class="sectcard">
+          <div class="sect-icon">📦</div>
+          <div class="sect-name">Warehouses</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h3>Ready to Secure Your Premises?</h3>
+        <p>Get a customised security proposal within 24 hours — no obligation, completely free.</p>
+      </div>
+      <a href="index.html" class="btn-navy">📞 Request Free Quote →</a>
+    </div>
+  </section>
+
+  <section class="faq-sec">
+    <div class="faq-inner">
+      <div class="slabel"><span>FAQs</span></div>
+      <h2 class="st">Common Questions</h2>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How quickly can guards be deployed? <span
+            class="chevron">▼</span></button>
+        <div class="faq-a">For standard deployments, we can have guards on-site within 48–72 hours of contract signing.
+          For urgent requirements, we can often arrange deployment within 24 hours subject to availability.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Are your guards police-verified? <span
+            class="chevron">▼</span></button>
+        <div class="faq-a">Yes. Every guard undergoes police verification before joining MSGSecurity. We also conduct
+          our own background and address verification. Copies of verification documents are available on request.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is the minimum contract period? <span
+            class="chevron">▼</span></button>
+        <div class="faq-a">Our standard contracts are for 3 months minimum, with monthly billing. We also offer flexible
+          short-term deployments for events or temporary requirements at slightly different rates.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens if a guard is absent? <span
+            class="chevron">▼</span></button>
+        <div class="faq-a">We maintain a standby pool of trained guards. In case of absence, a replacement guard is
+          arranged promptly — usually within 2–4 hours — to ensure no gap in your security coverage.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you provide uniforms and equipment? <span
+            class="chevron">▼</span></button>
+        <div class="faq-a">Yes. All guards are provided with complete uniforms, ID cards, torches, and communication
+          devices. Site-specific equipment requirements can be discussed and arranged.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fi">
+      <div class="nav-logo">
+        <div><img src="assets/logo-no-bg.png" class="logo-icon" style="width:32px;height:32px;font-size:16px;border-radius:7px" alt="MSG Security"></div>
+        <div class="logo-text" style="font-size:16px">MSG<span>Security</span></div>
+      </div>
+      <div class="fc">© 2025 MSGSecurity Services. All rights reserved.</div>
+      <div class="flinks"><a href="index.html">Home</a><a href="housekeeping-services.html">Housekeeping</a><a
+          href="about-us.html">About Us</a></div>
+    </div>
+  </footer>
+  <script>function toggleFaq(btn) { var a = btn.nextElementSibling, o = btn.classList.contains('open'); document.querySelectorAll('.faq-q.open').forEach(function (b) { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); }); if (!o) { btn.classList.add('open'); a.classList.add('open'); } }</script>
+</body>
+
+</html>
