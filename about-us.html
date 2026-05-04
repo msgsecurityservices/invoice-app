@@ -94,15 +94,61 @@ footer{background:var(--navy);padding:40px 60px;border-top:1px solid rgba(201,16
 .flinks{display:flex;gap:20px;}
 .flinks a{font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;}
 .flinks a:hover{color:var(--gold);}
+/* ===== HAMBURGER NAV ===== */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;border-radius:6px;transition:background 0.2s;}
+.nav-hamburger:hover{background:rgba(255,255,255,0.08);}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--gold);border-radius:2px;transition:all 0.2s;}
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,0.7);z-index:199;backdrop-filter:blur(4px);}
+.mob-overlay.open{display:block;}
+.mob-drawer{position:fixed;top:0;right:-300px;width:280px;bottom:0;background:var(--navy);z-index:200;display:flex;flex-direction:column;transition:right 0.3s ease;border-left:1px solid rgba(201,168,76,0.15);overflow-y:auto;}
+.mob-drawer.open{right:0;}
+.mob-header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid rgba(201,168,76,0.12);}
+.mob-close{background:none;border:none;color:rgba(255,255,255,0.6);font-size:24px;cursor:pointer;line-height:1;}
+.mob-nl{display:block;padding:14px 24px;color:rgba(255,255,255,0.7);text-decoration:none;font-size:15px;font-weight:500;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.2s,background 0.2s;}
+.mob-nl:hover,.mob-nl.active{color:var(--gold);background:rgba(201,168,76,0.07);}
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .mvv{grid-template-columns:1fr 1fr;}
+  .hero{padding:60px 40px;}
+  .section{padding:60px 40px;}
+  .story-section{padding:60px 40px;}
+  .compliance-section{padding:60px 40px;}
+  .cta-band{padding:50px 40px;}
+  footer{padding:36px 40px;}
+}
 @media(max-width:768px){
-  .nav{padding:16px 20px;}.nav-links{display:none;}
-  .hero{padding:60px 20px;}.hi{grid-template-columns:1fr;}
-  .hero-img-side{display:none;}.section{padding:60px 20px;}
-  .mvv{grid-template-columns:1fr;}.story-section{padding:60px 20px;}
-  .story-two-col{grid-template-columns:1fr;}.values-grid{grid-template-columns:1fr;}
-  .compliance-section{padding:60px 20px;}.why-grid{grid-template-columns:1fr;}
-  .why-visual{display:none;}.cta-band{padding:40px 20px;}
-  footer{padding:32px 20px;}.fi{flex-direction:column;text-align:center;}
+  .nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  .hero{padding:56px 20px 48px;}
+  .hi{grid-template-columns:1fr;gap:36px;}
+  .hero-img-side{display:none;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .section{padding:52px 20px;}
+  .mvv{grid-template-columns:1fr;gap:14px;}
+  .story-section{padding:52px 20px;}
+  .story-two-col{grid-template-columns:1fr;gap:32px;}
+  .story-vis{min-height:260px;}
+  .story-year{font-size:52px;}
+  .values-grid{grid-template-columns:1fr;}
+  .compliance-section{padding:52px 20px;}
+  .comp-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;gap:24px;}
+  .why-visual{display:none;}
+  .cta-band{padding:36px 20px;}
+  .cta-inner{flex-direction:column;gap:20px;}
+  .cta-text h3{font-size:24px;}
+  footer{padding:28px 20px;}
+  .fi{flex-direction:column;text-align:center;}
+  .flinks{justify-content:center;}
+}
+@media(max-width:480px){
+  .mvv{grid-template-columns:1fr;}
+  .comp-grid{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .hs-num{font-size:28px;}
+  .story-two-col{gap:24px;}
 }
 </style>
 </head>
@@ -119,7 +165,20 @@ footer{background:var(--navy);padding:40px 60px;border-top:1px solid rgba(201,16
     <a href="about-us.html" class="nl active">About Us</a>
   </div>
   <a href="index.html#contact-section" class="nav-cta">Get In Touch →</a>
+  <button class="nav-hamburger" onclick="openMob()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
+<div class="mob-overlay" id="mob-overlay" onclick="closeMob()"></div>
+<div class="mob-drawer" id="mob-drawer">
+  <div class="mob-header">
+    <div class="nav-logo"><div><img src="assets/logo-no-bg.png" class="logo-icon" alt="MSG Security" style="width:32px;height:32px"></div><div class="logo-text" style="font-size:16px">MSG<span>Security</span></div></div>
+    <button class="mob-close" onclick="closeMob()">✕</button>
+  </div>
+  <a href="index.html" class="mob-nl">Home</a>
+  <a href="security-services.html" class="mob-nl">Security</a>
+  <a href="housekeeping-services.html" class="mob-nl">Housekeeping</a>
+  <a href="about-us.html" class="mob-nl active">About Us</a>
+  <a href="index.html#contact-section" class="mob-nl">Get In Touch →</a>
+</div>
 
 <section class="hero">
   <div class="hi">
@@ -235,5 +294,6 @@ footer{background:var(--navy);padding:40px 60px;border-top:1px solid rgba(201,16
     <div class="flinks"><a href="index.html">Home</a><a href="security-services.html">Security</a><a href="housekeeping-services.html">Housekeeping</a></div>
   </div>
 </footer>
+<script>function openMob(){document.getElementById('mob-drawer').classList.add('open');document.getElementById('mob-overlay').classList.add('open');document.body.style.overflow='hidden';}function closeMob(){document.getElementById('mob-drawer').classList.remove('open');document.getElementById('mob-overlay').classList.remove('open');document.body.style.overflow='';}</script>
 </body>
 </html>

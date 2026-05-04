@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/app.js" defer></script>
 </head>
+
 <body>
 
   <!-- ===== HOMEPAGE ===== -->
@@ -29,9 +30,28 @@
         <a href="about-us.html" class="nl">About Us</a>
       </div>
       <a href="index.html#contact-section" class="nav-cta">Get In Touch →</a>
+      <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
       <!-- <button class="nav-btn" onclick="openLogin()">Admin Login</button> -->
       <!-- <button class="btn-primary" onclick="openLogin()">Access Billing Portal →</button> -->
     </nav>
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" onclick="closeMobileNav()"></div>
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div class="nav-logo">
+          <div><img src="assets/logo-no-bg.png" class="logo-icon" alt="MSG Security"></div>
+          <div class="logo-text">MSG<span>Security</span></div>
+        </div>
+        <button onclick="closeMobileNav()"
+          style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:24px;cursor:pointer">✕</button>
+      </div>
+      <a href="index.html" class="mobile-nl active">Home</a>
+      <a href="security-services.html" class="mobile-nl">Security</a>
+      <a href="housekeeping-services.html" class="mobile-nl">Housekeeping</a>
+      <a href="about-us.html" class="mobile-nl">About Us</a>
+      <a href="index.html#contact-section" class="mobile-nl" onclick="closeMobileNav()">Get In Touch →</a>
+    </div>
 
     <section class="home-hero">
       <div class="hero-badge">⭐ Professional Services Since 2019</div>
@@ -145,7 +165,8 @@
     <footer>
       <div class="fi">
         <div class="nav-logo">
-          <div class="logo-icon"><img src="assets/logo-no-bg.png" class="logo-icon" style="width:32px;height:32px;font-size:16px;border-radius:7px" alt="MSG Security"></div>
+          <div class="logo-icon"><img src="assets/logo-no-bg.png" class="logo-icon"
+              style="width:32px;height:32px;font-size:16px;border-radius:7px" alt="MSG Security"></div>
           <div class="logo-text" style="font-size:16px">MSG<span>Security</span></div>
         </div>
         <div class="fc">© 2026 MSG Security Services. All rights reserved.</div>
@@ -228,6 +249,11 @@
 
   <!-- ===== APP ===== -->
   <div id="app-page" class="page">
+
+    <!-- Mobile sidebar toggle -->
+    <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" onclick="toggleAppSidebar()"
+      aria-label="Toggle sidebar">☰</button>
+    <div class="app-sidebar-overlay" id="app-sidebar-overlay" onclick="closeAppSidebar()"></div>
 
     <!-- Sidebar -->
     <div class="app-sidebar">
@@ -444,6 +470,7 @@
                   <button class="btn-cancel" onclick="wizardBack(3)">← Back</button>
                   <div style="display:flex;gap:12px">
                     <button class="btn-outline-sm" onclick="printCurrentInvoice()">🖨️ Print</button>
+                    <button class="btn-outline-sm" onclick="downloadCurrentInvoicePDF()">⬇️ Download PDF</button>
                     <button class="btn-save" onclick="saveInvoice()">💾 Save Invoice</button>
                   </div>
                 </div>
@@ -492,7 +519,8 @@
               <div class="section-heading">Contact &amp; Business Settings</div>
               <div class="info-box" style="margin-bottom:20px">
                 These details appear on your public homepage. Your phone number will show as a clickable call/WhatsApp
-                button for visitors.
+                button for visitors. Changes are saved to localStorage and shown immediately to all visitors on this
+                device — connect Google Sheets below to sync across devices.
               </div>
               <div class="form-row cols-2">
                 <div class="field-group">
@@ -517,7 +545,32 @@
               <hr class="divider">
               <div class="section-heading">Gallery Images</div>
               <div class="info-box" style="margin-bottom:16px">
-                Upload images for the homepage gallery. Use JPG/PNG under 500KB for best results.
+                <strong>How it works:</strong> Enter the filenames of images you've placed in the <code
+                  style="background:rgba(0,0,0,0.06);padding:2px 6px;border-radius:4px;font-family:monospace">assets/gallery/</code>
+                folder. These are hardcoded into the site config so <strong>all visitors see them instantly</strong> —
+                no login required. You can also upload temporary preview images below.
+              </div>
+
+              <div class="section-heading" style="font-size:12px;margin-bottom:8px">Hardcoded Gallery Files (from
+                assets/gallery/)</div>
+              <div id="hardcoded-gallery-list" style="margin-bottom:12px"></div>
+              <div style="display:flex;gap:8px;margin-bottom:16px;align-items:center;flex-wrap:wrap">
+                <input class="field-input" type="text" id="new-gallery-filename" placeholder="e.g. team-photo.jpg"
+                  style="flex:1;min-width:180px">
+                <input class="field-input" type="text" id="new-gallery-caption" placeholder="Caption (optional)"
+                  style="flex:1;min-width:140px">
+                <button class="btn-save" style="padding:10px 18px;white-space:nowrap"
+                  onclick="addHardcodedGalleryEntry()">+ Add</button>
+              </div>
+              <button class="btn-outline-sm" style="margin-bottom:20px" onclick="saveHardcodedGallery()">💾 Save Gallery
+                Config</button>
+
+              <hr class="divider">
+              <div class="section-heading" style="font-size:12px;margin-bottom:8px">Upload Temporary Images
+                (localStorage only)</div>
+              <div class="info-box" style="margin-bottom:16px;font-size:12px">
+                These are stored locally in your browser and supplement the hardcoded images above. They will not be
+                visible to other users on different devices.
               </div>
               <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
                 <label id="gallery-upload-label"
@@ -549,8 +602,10 @@
                   <button class="btn-save" onclick="saveScriptUrl()">Save & Test</button>
                 </div>
                 <div id="url-test-result" style="margin-top:8px;font-size:13px"></div>
+                <input class="field-input" type="text"
+                  value="https://script.google.com/macros/s/AKfycbzRSTUukloQJD11xCHcEBtDXF5nEH2-6vYCg4HLoLALhgoR8d-_1cNcfmhjA4ZA3JAg/exec"
+                  style="flex:1;font-family:monospace;font-size:12px;margin-bottom:16px" />
               </div>
-
               <button class="btn-outline-sm" style="margin-bottom:24px" onclick="manualSync()">
                 🔄 Force Sync Now
               </button>
@@ -793,6 +848,9 @@
           <button class="btn-sm btn-outline-sm"
             style="background:transparent;border-color:rgba(255,255,255,0.3);color:white"
             onclick="printViewedInvoice()">🖨️ Print</button>
+          <button class="btn-sm btn-outline-sm"
+            style="background:transparent;border-color:rgba(255,255,255,0.3);color:white"
+            onclick="downloadViewedInvoicePDF()">⬇️ PDF</button>
           <button class="btn-close" onclick="closeViewModal()">✕</button>
         </div>
       </div>

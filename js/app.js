@@ -190,6 +190,7 @@ function setTodayDate() {
 
 // ===== NAVIGATION =====
 function showPanel(name, navEl) {
+    closeAppSidebar();
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     if (navEl) navEl.classList.add('active');
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -224,17 +225,19 @@ function showPanel(name, navEl) {
         const urlEl = document.getElementById('settings-url');
         if (urlEl) urlEl.value = localStorage.getItem('sw_script_url') || '';
         // Always load gallery from localStorage first (has actual image data)
+        _siteConfig = loadSiteConfig();
         var localGallery = loadGalleryFromLocal();
         if (localGallery.length) _galleryCache = localGallery;
         fetchPublicData().then(function (data) {
             if (data) {
-                if (data.phone !== undefined) _publicContact.phone = data.phone || '';
-                if (data.wa !== undefined) _publicContact.wa = data.wa || '';
-                if (data.email !== undefined) _publicContact.email = data.email || '';
+                if (data.phone !== undefined && data.phone) _publicContact.phone = data.phone;
+                if (data.wa !== undefined && data.wa) _publicContact.wa = data.wa;
+                if (data.email !== undefined && data.email) _publicContact.email = data.email;
                 // Don't overwrite _galleryCache from Sheets — Sheets only has metadata, not image data
             }
             loadContactSettings();
             renderAdminGallery();
+            renderHardcodedGalleryList();
         });
     }
     if (name === 'dashboard') {
@@ -748,6 +751,109 @@ function printViewedInvoice() {
     const content = document.getElementById('view-printable');
     if (!content) { showToast('Nothing to print', 'error'); return; }
     printWithIframe(content.outerHTML);
+}
+
+// ===== PDF DOWNLOAD =====
+function downloadInvoiceAsPDF(htmlContent, filename) {
+    // Use a hidden iframe + print-to-PDF approach (works without external library)
+    const old = document.getElementById('__pdf_iframe');
+    if (old) old.remove();
+
+    const iframe = document.createElement('iframe');
+    iframe.id = '__pdf_iframe';
+    iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:800px;height:1200px;border:none;opacity:0';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentDocument || iframe.contentWindow.document;
+    doc.open();
+doc.write(`
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>${filename}</title>
+      ${getPrintStyles()}
+      <style>
+        @page { size: A4; margin: 10mm; }
+        body { margin: 0; padding: 0; }
+        .invoice-preview { max-width: 100%; border: none; }
+      </style>
+    </head>
+    <body>
+      ${htmlContent}
+    </body>
+  </html>
+`);
+doc.close();
+
+    showToast('📄 Preparing PDF download... Use "Save as PDF" in the print dialog.', 'success');
+
+    setTimeout(function () {
+        try {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+        } catch (e) {
+            console.error('PDF download error:', e);
+            showToast('Could not open print dialog', 'error');
+        }
+    }, 600);
+}
+
+function downloadCurrentInvoicePDF() {
+    const content = document.getElementById('printable-invoice');
+    if (!content) { showToast('Nothing to download', 'error'); return; }
+    const invNum = (document.getElementById('inv-number') || {}).value || 'invoice';
+    downloadInvoiceAsPDF(content.outerHTML, 'Invoice-' + invNum + '.pdf');
+}
+
+function downloadViewedInvoicePDF() {
+    const content = document.getElementById('view-printable');
+    if (!content) { showToast('Nothing to download', 'error'); return; }
+    downloadInvoiceAsPDF(content.outerHTML, 'Invoice.pdf');
+}
+
+// ===== MOBILE NAV (homepage) =====
+function toggleMobileNav() {
+    var drawer = document.getElementById('mobile-nav-drawer');
+    var overlay = document.getElementById('mobile-nav-overlay');
+    var isOpen = drawer && drawer.classList.contains('open');
+    if (isOpen) { closeMobileNav(); } else { openMobileNav(); }
+}
+function openMobileNav() {
+    var drawer = document.getElementById('mobile-nav-drawer');
+    var overlay = document.getElementById('mobile-nav-overlay');
+    if (drawer) drawer.classList.add('open');
+    if (overlay) overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeMobileNav() {
+    var drawer = document.getElementById('mobile-nav-drawer');
+    var overlay = document.getElementById('mobile-nav-overlay');
+    if (drawer) drawer.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// ===== MOBILE SIDEBAR (app panel) =====
+function toggleAppSidebar() {
+    var sidebar = document.querySelector('.app-sidebar');
+    var overlay = document.getElementById('app-sidebar-overlay');
+    var isOpen = sidebar && sidebar.classList.contains('mobile-open');
+    if (isOpen) { closeAppSidebar(); } else { openAppSidebar(); }
+}
+function openAppSidebar() {
+    var sidebar = document.querySelector('.app-sidebar');
+    var overlay = document.getElementById('app-sidebar-overlay');
+    if (sidebar) sidebar.classList.add('mobile-open');
+    if (overlay) overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeAppSidebar() {
+    var sidebar = document.querySelector('.app-sidebar');
+    var overlay = document.getElementById('app-sidebar-overlay');
+    if (sidebar) sidebar.classList.remove('mobile-open');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
 }
 
 function getPrintStyles() {
@@ -1629,51 +1735,188 @@ async function deleteGalleryImage(id) {
 }
 
 function renderHomepageGallery() {
-    var gallery = _galleryCache;
+    // var gallery = _galleryCache;
     var grid = document.getElementById('homepage-gallery');
     if (!grid) return;
-    if (!gallery.length) { grid.innerHTML = '<div class="gallery-empty">Gallery coming soon!</div>'; return; }
-    grid.innerHTML = gallery.map(function (img) {
-        return '<div class="gallery-item" onclick="openLightbox(\'' + img.id + '\')">'
+
+    // Build combined gallery: hardcoded files first, then localStorage uploads
+    var hardcoded = (_siteConfig && _siteConfig.gallery) ? _siteConfig.gallery : [];
+    var uploaded = _galleryCache || [];
+
+    var hardcodedItems = hardcoded.map(function (item) {
+        return { src: 'assets/gallery/' + item.filename, caption: item.caption || item.filename, id: 'hc_' + item.filename };
+    });
+    var allItems = hardcodedItems.concat(uploaded);
+
+    if (!allItems.length) { grid.innerHTML = '<div class="gallery-empty">Gallery coming soon!</div>'; return; }
+    grid.innerHTML = allItems.map(function (img) {
+        return '<div class="gallery-item" onclick="openLightboxByUrl(\'' + img.src.replace(/'/g, "\\'") + '\',\'' + (img.caption || '').replace(/'/g, "\\'") + '\')">'
             + '<img src="' + img.src + '" alt="' + img.caption + '" loading="lazy">'
             + '<div class="gallery-overlay"><div class="gallery-caption">' + img.caption + '</div></div>'
             + '</div>';
     }).join('');
 }
 
+function openLightboxByUrl(src, caption) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+//     if (!gallery.length) { grid.innerHTML = '<div class="gallery-empty">Gallery coming soon!</div>'; return; }
+//     grid.innerHTML = gallery.map(function (img) {
+//         return '<div class="gallery-item" onclick="openLightbox(\'' + img.id + '\')">'
+//             + '<img src="' + img.src + '" alt="' + img.caption + '" loading="lazy">'
+//             + '<div class="gallery-overlay"><div class="gallery-caption">' + img.caption + '</div></div>'
+//             + '</div>';
+//     }).join('');
+// }
+
 function openLightbox(id) {
     var img = _galleryCache.find(function (i) { return i.id === id; });
     if (!img) return;
-    document.getElementById('lightbox-img').src = img.src;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    openLightboxByUrl(img.src, img.caption);
+    // document.getElementById('lightbox-img').src = img.src;
+    // document.getElementById('lightbox').classList.add('open');
+    // document.body.style.overflow = 'hidden';
 }
 function closeLightbox() {
     document.getElementById('lightbox').classList.remove('open');
     document.body.style.overflow = '';
 }
 
-// On every page load: load gallery from localStorage immediately (no flicker),
-// then also fetch from Sheets if connected (for cross-device sync of contact info).
+// ===== HARDCODED SITE CONFIG =====
+// Gallery images from assets/gallery/ folder — visible to ALL visitors without login
+// Admin can update these from Settings panel; stored in localStorage as site config
+var SITE_CONFIG_KEY = 'MSG_site_config';
+
+var DEFAULT_SITE_CONFIG = {
+    // Add your gallery images here (place files in assets/gallery/)
+    gallery: [
+        // Example: { filename: 'team-photo.jpg', caption: 'Our Security Team' }
+    ],
+    contact: {
+        phone: '+91 8149862034',
+        wa: '918149862034',
+        email: 'msgsecurityservices@gmail.com'
+    }
+};
+
+function loadSiteConfig() {
+    try {
+        var d = localStorage.getItem(SITE_CONFIG_KEY);
+        if (d) return JSON.parse(d);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+}
+
+function saveSiteConfig(config) {
+    try { localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(config)); } catch (e) {}
+}
+
+var _siteConfig = loadSiteConfig();
+
+// Merge _publicContact from site config on init
+(function () {
+    if (_siteConfig.contact) {
+        _publicContact.phone = _siteConfig.contact.phone || _publicContact.phone;
+        _publicContact.wa = _siteConfig.contact.wa || _publicContact.wa;
+        _publicContact.email = _siteConfig.contact.email || _publicContact.email;
+    }
+})();
+
+// ===== HARDCODED GALLERY ADMIN FUNCTIONS =====
+function renderHardcodedGalleryList() {
+    var list = document.getElementById('hardcoded-gallery-list');
+    if (!list) return;
+    var gallery = _siteConfig.gallery || [];
+    if (!gallery.length) {
+        list.innerHTML = '<div style="font-size:13px;color:var(--text2);padding:8px 0 4px">No hardcoded images yet. Add filenames below.</div>';
+        return;
+    }
+    list.innerHTML = '<div style="display:flex;flex-direction:column;gap:8px">' + gallery.map(function (item, idx) {
+        return '<div style="display:flex;align-items:center;gap:10px;background:var(--cream);border:1px solid var(--cream2);border-radius:8px;padding:8px 12px">'
+            + '<span style="font-size:18px">🖼️</span>'
+            + '<div style="flex:1;min-width:0">'
+            + '<div style="font-size:13px;font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">assets/gallery/' + item.filename + '</div>'
+            + '<div style="font-size:12px;color:var(--text2)">' + (item.caption || 'No caption') + '</div>'
+            + '</div>'
+            + '<button onclick="removeHardcodedEntry(' + idx + ')" style="background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.2);color:var(--red);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer">Remove</button>'
+            + '</div>';
+    }).join('') + '</div>';
+}
+
+function addHardcodedGalleryEntry() {
+    var filename = (document.getElementById('new-gallery-filename').value || '').trim();
+    var caption = (document.getElementById('new-gallery-caption').value || '').trim();
+    if (!filename) { showToast('Enter a filename', 'error'); return; }
+    if (!_siteConfig.gallery) _siteConfig.gallery = [];
+    _siteConfig.gallery.push({ filename: filename, caption: caption || filename.replace(/\.[^.]+$/, '') });
+    document.getElementById('new-gallery-filename').value = '';
+    document.getElementById('new-gallery-caption').value = '';
+    renderHardcodedGalleryList();
+    showToast('Entry added — click Save Gallery Config to apply', 'success');
+}
+
+function removeHardcodedEntry(idx) {
+    _siteConfig.gallery.splice(idx, 1);
+    renderHardcodedGalleryList();
+}
+
+function saveHardcodedGallery() {
+    saveSiteConfig(_siteConfig);
+    renderHomepageGallery();
+    showToast('✅ Gallery config saved! Visitors will now see these images.', 'success');
+}
+
+// ===== SAVE CONTACT (hardcoded approach) =====
+async function saveContactSettings() {
+    var phone = document.getElementById('settings-phone').value.trim();
+    var wa = document.getElementById('settings-wa').value.trim();
+    var email = document.getElementById('settings-email').value.trim();
+
+    // Save to site config (localStorage — immediate, device-local)
+    _siteConfig.contact = { phone: phone, wa: wa, email: email };
+    saveSiteConfig(_siteConfig);
+    _publicContact = { phone: phone, wa: wa, email: email };
+    updatePublicPhoneDisplay();
+    showToast('✅ Contact info saved! Visible to all visitors on this device.', 'success');
+
+    // Also try to push to Sheets if connected (for cross-device)
+    if (SCRIPT_URL) {
+        try { await saveContactToSheets(phone, wa, email); } catch (e) {}
+    }
+}
+
+// On every page load: load gallery + contact from site config immediately
 document.addEventListener('DOMContentLoaded', async function () {
-    // 1. Load gallery from localStorage right away so it shows instantly on refresh
+    // Load site config contact first
+    _siteConfig = loadSiteConfig();
+    if (_siteConfig.contact) {
+        _publicContact.phone = _siteConfig.contact.phone || _publicContact.phone;
+        _publicContact.wa = _siteConfig.contact.wa || _publicContact.wa;
+        _publicContact.email = _siteConfig.contact.email || _publicContact.email;
+    }
+    updatePublicPhoneDisplay();
+
+    // Render hardcoded gallery from assets/gallery/
+    renderHomepageGallery();
+
+    // Also load localStorage-uploaded images (supplement)
     var localGallery = loadGalleryFromLocal();
     if (localGallery.length) {
         _galleryCache = localGallery;
         renderHomepageGallery();
     }
 
-    // 2. Try fetching from Sheets for up-to-date contact info
+    // Try fetching from Sheets for cross-device contact sync
     var data = await fetchPublicData();
     if (data) {
-        if (data.phone !== undefined) _publicContact.phone = data.phone || '';
-        if (data.wa !== undefined) _publicContact.wa = data.wa || '';
-        if (data.email !== undefined) _publicContact.email = data.email || '';
-        // Note: Sheets gallery only has metadata (no base64 src), so we always
-        // use the localStorage copy which has the actual image data.
+        if (data.phone !== undefined && data.phone) _publicContact.phone = data.phone;
+        if (data.wa !== undefined && data.wa) _publicContact.wa = data.wa;
+        if (data.email !== undefined && data.email) _publicContact.email = data.email;
     }
     updatePublicPhoneDisplay();
-    if (!localGallery.length) renderHomepageGallery();
+    // if (!localGallery.length) renderHomepageGallery();
 });
 
 // ===== SAMPLE DATA =====
